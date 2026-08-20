@@ -1,0 +1,453 @@
+* {
+
+  box-sizing: border-box;
+
+}
+
+body {
+
+  margin: 0;
+
+  font-family: Arial, sans-serif;
+
+  background: #070d20;
+
+  color: white;
+
+}
+
+.screen {
+
+  display: none;
+
+  min-height: 100vh;
+
+  padding: 20px;
+
+}
+
+.screen.active {
+
+  display: block;
+
+}
+
+.box,
+
+.gameBox,
+
+.questionBox,
+
+.resultBox {
+
+  max-width: 950px;
+
+  margin: 25px auto;
+
+  padding: 25px;
+
+  background: #151e3d;
+
+  border-radius: 25px;
+
+  box-shadow: 0 10px 40px #0008;
+
+}
+
+h1 {
+
+  text-align: center;
+
+  font-size: 40px;
+
+}
+
+.subtitle {
+
+  text-align: center;
+
+  color: #aeb8d8;
+
+}
+
+.teams {
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 15px;
+
+}
+
+.team {
+
+  padding: 20px;
+
+  background: #0c1430;
+
+  border-radius: 18px;
+
+}
+
+input {
+
+  width: 100%;
+
+  padding: 15px;
+
+  border: 0;
+
+  border-radius: 10px;
+
+  background: #050a19;
+
+  color: white;
+
+  font-size: 16px;
+
+}
+
+button {
+
+  border: 0;
+
+  border-radius: 12px;
+
+  padding: 13px;
+
+  background: #315bd8;
+
+  color: white;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+}
+
+button:hover {
+
+  filter: brightness(1.15);
+
+}
+
+.start {
+
+  width: 100%;
+
+  margin-top: 20px;
+
+  font-size: 20px;
+
+  background: #16a765;
+
+}
+
+#error {
+
+  color: #ff637b;
+
+  text-align: center;
+
+}
+
+.helperGrid {
+
+  display: grid;
+
+  grid-template-columns: repeat(5, 1fr);
+
+  gap: 8px;
+
+  margin-bottom: 25px;
+
+}
+
+.helperGrid button.selected {
+
+  background: #b18b00;
+
+}
+
+.topbar {
+
+  display: flex;
+
+  gap: 15px;
+
+}
+
+.score {
+
+  flex: 1;
+
+  padding: 15px;
+
+  text-align: center;
+
+  background: #222d53;
+
+  border-radius: 15px;
+
+}
+
+.score b {
+
+  display: block;
+
+  font-size: 30px;
+
+  margin-top: 5px;
+
+}
+
+.turn {
+
+  margin: 18px 0;
+
+  padding: 14px;
+
+  text-align: center;
+
+  background: #ffd447;
+
+  color: #111;
+
+  border-radius: 12px;
+
+  font-weight: bold;
+
+  font-size: 20px;
+
+}
+
+.board {
+
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 15px;
+
+}
+
+.category {
+
+  background: #202b50;
+
+  padding: 15px;
+
+  border-radius: 18px;
+
+}
+
+.category h2 {
+
+  text-align: center;
+
+}
+
+.cells {
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 8px;
+
+}
+
+.cell {
+
+  min-height: 65px;
+
+  font-size: 23px;
+
+}
+
+.cell.used {
+
+  background: #41475b;
+
+  color: #777;
+
+}
+
+.qInfo {
+
+  text-align: center;
+
+  color: #ffd447;
+
+  margin: 15px;
+
+  font-size: 20px;
+
+}
+
+.timer {
+
+  width: 90px;
+
+  height: 90px;
+
+  margin: 10px auto;
+
+  border-radius: 50%;
+
+  background: #101936;
+
+  border: 5px solid #ffd447;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 38px;
+
+  font-weight: bold;
+
+  color: #ffd447;
+
+}
+
+.question {
+
+  margin-top: 20px;
+
+  padding: 30px 20px;
+
+  background: #080e24;
+
+  border-radius: 18px;
+
+  text-align: center;
+
+  font-size: 27px;
+
+  line-height: 1.5;
+
+}
+
+.showAnswer {
+
+  width: 100%;
+
+  margin-top: 15px;
+
+  background: #6954c7;
+
+}
+
+.answerBox {
+
+  display: none;
+
+  margin-top: 15px;
+
+  padding: 20px;
+
+  background: #102e28;
+
+  border: 2px solid #16a765;
+
+  border-radius: 15px;
+
+  text-align: center;
+
+  font-size: 24px;
+
+}
+
+.judgeButtons {
+
+  display: none;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 10px;
+
+  margin-top: 15px;
+
+}
+
+.correctBtn {
+
+  background: #159b5b;
+
+}
+
+.wrongBtn {
+
+  background: #bd3550;
+
+}
+
+.helperButtons {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  justify-content: center;
+
+  margin-top: 20px;
+
+}
+
+.nextBtn {
+
+  display: none;
+
+  width: 100%;
+
+  margin-top: 20px;
+
+  background: #159b5b;
+
+  font-size: 20px;
+
+}
+
+.resultBox {
+
+  text-align: center;
+
+}
+
+@media(max-width:700px) {
+
+  .teams,
+
+  .topbar {
+
+    grid-template-columns: 1fr;
+
+    flex-direction: column;
+
+  }
+
+  .helperGrid {
+
+    grid-template-columns: 1fr 1fr;
+
+  }
+
+  .board {
+
+    grid-template-columns: 1fr;
+
+  }
+
+  .judgeButtons {
+
+    grid-template-columns: 1fr;
+
+  }
+
+}

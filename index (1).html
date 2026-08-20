@@ -1,0 +1,97 @@
+<!DOCTYPE html> 
+<html lang="ar" dir="rtl"> 
+<head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"> 
+  <meta name="theme-color" content="#ff6600"> 
+  <title>هات آخرك - لعبة التحديات</title> 
+  <link rel="manifest" href="./manifest.json"> 
+  <link rel="stylesheet" href="./style.css"> 
+</head> 
+<body> 
+  <!-- شاشة البداية --> 
+  <div id="setup" class="screen active"> 
+    <div class="box"> 
+      <h1>🔥 هات آخرك</h1> 
+      <p class="subtitle"> مين هيجمع أكبر عدد من النقاط؟ </p> 
+      <div class="teams"> 
+        <div class="team"> 
+          <h2>🔵 الفريق الأول</h2> 
+          <input id="team1" type="text" placeholder="اسم الفريق" autocomplete="off"> 
+        </div> 
+        <div class="team"> 
+          <h2>🔴 الفريق الثاني</h2> 
+          <input id="team2" type="text" placeholder="اسم الفريق" autocomplete="off"> 
+        </div> 
+      </div> 
+      <h3>🆘 كل فريق يختار 3 مساعدات</h3> 
+      <div id="helpersArea"></div> 
+      <button id="startBtn" class="start"> 🚀 ابدأ اللعبة </button> 
+      <p id="error"></p> 
+    </div> 
+  </div> 
+
+  <!-- شاشة لوحة اللعبة --> 
+  <div id="game" class="screen"> 
+    <div class="gameBox"> 
+      <div class="topbar"> 
+        <div class="score"> 🔵 <span id="gameTeam1"></span> <b id="score1">0</b> </div> 
+        <div class="score"> 🔴 <span id="gameTeam2"></span> <b id="score2">0</b> </div> 
+      </div> 
+      <div id="turn" class="turn"></div> 
+      <div id="board" class="board"></div> 
+    </div> 
+  </div> 
+
+  <!-- شاشة السؤال --> 
+  <div id="questionScreen" class="screen"> 
+    <div class="questionBox"> 
+      <div class="topbar"> 
+        <div class="score"> 🔵 <span id="qTeam1"></span> <b id="qScore1">0</b> </div> 
+        <div class="score"> 🔴 <span id="qTeam2"></span> <b id="qScore2">0</b> </div> 
+      </div> 
+      <div id="qTurn" class="turn"></div> 
+      <div id="qInfo" class="qInfo"></div> 
+      <div class="timer"> <span id="timer">20</span> </div> 
+      <div id="question" class="question"></div> 
+      <button id="showAnswerBtn" class="showAnswer"> 👁️ إظهار الإجابة </button> 
+      <div id="answerBox" class="answerBox"></div> 
+      <div id="judgeButtons" class="judgeButtons"> 
+        <button id="correctBtn" class="correctBtn"> ✅ صح </button> 
+        <button id="wrongBtn" class="wrongBtn"> ❌ غلط </button> 
+      </div> 
+      <div id="helperButtons" class="helperButtons"></div> 
+      <button id="nextBtn" class="nextBtn"> التالي ➡️ </button> 
+    </div> 
+  </div> 
+
+  <!-- شاشة النتيجة --> 
+  <div id="result" class="screen"> 
+    <div class="resultBox"> 
+      <h1>🏆 انتهت اللعبة</h1> 
+      <h2 id="winner"></h2> 
+      <h3 id="finalScore"></h3> 
+      <button onclick="location.reload()"> 🔄 لعبة جديدة </button> 
+    </div> 
+  </div> 
+
+  <!-- JavaScript --> 
+  <script src="./script.js"></script> 
+
+  <!-- PWA Service Worker --> 
+  <script> 
+    if ("serviceWorker" in navigator) { 
+      window.addEventListener("load", function () { 
+        navigator.serviceWorker 
+          .register("./sw.js") 
+          .then(function (registration) { 
+            console.log("Service Worker registered:", registration.scope); 
+          }) 
+          .catch(function (error) { 
+            console.error("Service Worker registration failed:", error); 
+          }); 
+      }); 
+    } 
+  </script> 
+</body> 
+</html>
